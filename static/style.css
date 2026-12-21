@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f3f6fc;
+    color: #17233f;
+    min-height: 100vh;
+}
+
+/* Navigation */
+
+.navbar {
+    height: 75px;
+    background: #101b36;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.nav-status {
+    background: rgba(34,197,94,0.15);
+    color: #4ade80;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Main container */
+
+.container {
+    max-width: 1150px;
+    width: 90%;
+    margin: 55px auto;
+}
+
+/* Welcome section */
+
+.welcome {
+    background: linear-gradient(120deg, #172b55, #3158a5);
+    color: white;
+    padding: 55px;
+    border-radius: 22px;
+    margin-bottom: 30px;
+    box-shadow: 0 12px 30px rgba(30,60,120,0.18);
+}
+
+.tag {
+    color: #a9c7ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.welcome h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.welcome p:last-child {
+    color: #d5e2ff;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Information cards */
+
+.info-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.info-card {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #e6ebf4;
+    box-shadow: 0 5px 18px rgba(30,50,90,0.05);
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(30,50,90,0.10);
+}
+
+.card-icon {
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.info-card h3 {
+    font-size: 14px;
+    color: #7b879d;
+    margin-bottom: 10px;
+}
+
+.info-card p {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.info-card .active {
+    color: #16a36a;
+}
+
+/* Upload section */
+
+.upload-card {
+    background: white;
+    padding: 45px;
+    border-radius: 22px;
+    text-align: center;
+    border: 2px dashed #c7d4eb;
+    box-shadow: 0 8px 25px rgba(30,50,90,0.05);
+}
+
+.upload-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.upload-card h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.upload-card p {
+    color: #7b879d;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.upload-card input[type="file"] {
+    display: block;
+    margin: 0 auto 25px;
+    max-width: 100%;
+    padding: 14px;
+    background: #f5f7fc;
+    border: 1px solid #dce4f1;
+    border-radius: 10px;
+}
+
+.upload-card button {
+    background: linear-gradient(120deg, #3158a5, #1b3977);
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-card button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(49,88,165,0.25);
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8490a5;
+    font-size: 13px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+    .info-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 30px;
+    }
+
+    .welcome h1 {
+        font-size: 27px;
+    }
+
+    .upload-card {
+        padding: 30px 18px;
+    }
+
+    .navbar {
+        padding: 0 5%;
+    }
+}
