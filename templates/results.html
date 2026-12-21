@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fraud Detection Results</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">🛡️ FraudShield</div>
+        <span class="nav-status">● Analysis Complete</span>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <p class="tag">TRANSACTION ANALYSIS REPORT</p>
+            <h1>Detection Results</h1>
+            <p>Your transaction dataset has been successfully analysed.</p>
+        </section>
+
+        <section class="info-cards">
+
+            <div class="info-card">
+                <div class="card-icon">📊</div>
+                <h3>Total Transactions</h3>
+                <p>{{ total }}</p>
+            </div>
+
+            <div class="info-card">
+                <div class="card-icon">🚨</div>
+                <h3>Fraudulent Transactions</h3>
+                <p style="color:#dc3545">{{ fraud }}</p>
+            </div>
+
+            <div class="info-card">
+                <div class="card-icon">✅</div>
+                <h3>Genuine Transactions</h3>
+                <p style="color:#16a36a">{{ genuine }}</p>
+            </div>
+
+        </section>
+
+        <section class="upload-card">
+
+            <h2>Analysis Summary</h2>
+
+            <p>
+                Fraud detected in {{ fraud_percentage }}%
+                of the uploaded transactions.
+            </p>
+
+        </section>
+
+        <section class="upload-card">
+
+            <h2>Transaction-wise Analysis</h2>
+
+            <p>Individual prediction results from the XGBoost model.</p>
+
+            <div style="overflow-x:auto; margin-top:20px;">
+
+                <table style="width:100%; border-collapse:collapse; text-align:center;">
+
+                    <thead>
+                        <tr style="background:#eef2f7;">
+                            <th style="padding:14px;">Transaction No.</th>
+                            <th style="padding:14px;">Prediction</th>
+                            <th style="padding:14px;">Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for prediction in predictions %}
+
+                        <tr style="border-bottom:1px solid #ddd;">
+
+                            <td style="padding:14px;">
+                                {{ loop.index }}
+                            </td>
+
+                            <td style="padding:14px;">
+                                {% if prediction == 1 %}
+                                    Fraud
+                                {% else %}
+                                    Genuine
+                                {% endif %}
+                            </td>
+
+                            <td style="padding:14px;">
+                                {% if prediction == 1 %}
+                                    <span style="color:#dc3545; font-weight:bold;">
+                                        🚨 Fraud Detected
+                                    </span>
+                                {% else %}
+                                    <span style="color:#16a36a; font-weight:bold;">
+                                        ✅ Safe
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="upload-card">
+
+            <a href="/" class="back-button">
+                ← Back to Dashboard
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Credit Card Fraud Detection System | MCA Project
+    </footer>
+
+</body>
+</html>

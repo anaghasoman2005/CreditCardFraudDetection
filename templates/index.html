@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">🛡️ FraudShield</div>
+        <span class="nav-status">● System Active</span>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <p class="tag">MACHINE LEARNING BASED SECURITY</p>
+            <h1>Credit Card Fraud Detection</h1>
+            <p>
+                Intelligent transaction monitoring powered by
+                Random Forest Machine Learning.
+            </p>
+        </section>
+
+        <section class="info-cards">
+
+            <div class="info-card">
+                <div class="card-icon">🤖</div>
+                <h3>ML Algorithm</h3>
+                <p>Random Forest</p>
+            </div>
+
+            <div class="info-card">
+                <div class="card-icon">⚡</div>
+                <h3>System Status</h3>
+                <p class="active">Active</p>
+            </div>
+
+            <div class="info-card">
+                <div class="card-icon">🔍</div>
+                <h3>Detection</h3>
+                <p>Automated Analysis</p>
+            </div>
+
+        </section>
+
+        <section class="upload-card">
+            <div class="upload-icon">📂</div>
+
+            <h2>Analyze Transactions</h2>
+
+            <p>
+                Upload your credit card transaction CSV dataset
+                to identify suspicious transactions.
+            </p>
+
+            <form action="/predict" method="POST"
+                  enctype="multipart/form-data">
+
+                <input type="file" name="file"
+                       accept=".csv" required>
+
+                <button type="submit">
+                    Analyze Transactions →
+                </button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        Credit Card Fraud Detection System
+        <br>
+        MCA Project | Machine Learning
+    </footer>
+
+</body>
+</html>
